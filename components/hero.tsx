@@ -10,7 +10,6 @@ export default function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [isMounted, setIsMounted] = useState(false)
   const [dimensions, setDimensions] = useState({ width: 1200, height: 800 })
-
   useEffect(() => {
     setIsMounted(true)
     setDimensions({
