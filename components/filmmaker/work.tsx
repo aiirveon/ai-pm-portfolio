@@ -44,6 +44,14 @@ const PROJECTS: Project[] = [
     youtube: "https://youtu.be/ZDqq5bmvl3M",
   },
   {
+    title: "Coca-Cola",
+    type: "SPEC COMMERCIAL",
+    description: "A nurse, a chef and a security guard finish the shift nobody wants. The driver who gets them home is a stranger.",
+    caseStudy: "/filmmaker/projects/coca-cola-christmas",
+    status: "complete",
+    youtube: "https://youtu.be/esse26LnYcc",
+  },
+  {
     title: "Coming Soon",
     type: "BRANDED CONTENT",
     description: "Next project in development.",

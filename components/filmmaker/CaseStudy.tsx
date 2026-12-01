@@ -1,6 +1,8 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { bg, colors, borders, swatchClass, fi, spacing, widths } from "@/lib/caseStudy/theme"
 
@@ -32,7 +34,7 @@ export type CaseStudyData = {
   }
   casting: {
     heading: string
-    characters: { label: string; body: string }[]
+    characters: { label: string; body: string; image?: string }[]
   }
   soundDesign: { intro: string; paragraphs: string[] }
   tools: { name: string; role: string }[]
@@ -78,6 +80,8 @@ function Num({ n, accent }: { n: string; accent: string }) {
 export default function CaseStudy({ data }: { data: CaseStudyData }) {
   const { accent } = data
   const bgs = buildBgs(!!data.logline, !!data.linkedIn)
+  const [openImg, setOpenImg] = useState<string | null>(null)
+  const hasCharImages = data.casting.characters.some((c) => c.image)
 
   return (
     <main style={{ backgroundColor: bg.base }}>
@@ -344,21 +348,56 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
             <h2 className="text-3xl font-bold mb-10" style={{ color: colors.heading }}>
               {data.casting.heading}
             </h2>
-            <div className="space-y-10">
-              {data.casting.characters.map((char) => (
-                <div key={char.label}>
-                  <p
-                    className="text-sm font-bold tracking-widest uppercase mb-3"
-                    style={{ color: accent }}
-                  >
-                    {char.label}
-                  </p>
-                  <p className="text-sm leading-relaxed" style={{ color: colors.body }}>
-                    {char.body}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {hasCharImages ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {data.casting.characters.map((char) => (
+                  <div key={char.label}>
+                    {char.image && (
+                      <button
+                        type="button"
+                        onClick={() => setOpenImg(char.image ?? null)}
+                        className="relative block w-full aspect-video overflow-hidden rounded-sm mb-4 cursor-zoom-in"
+                        style={{ border: `1px solid ${borders.border}` }}
+                        aria-label={`Enlarge ${char.label}`}
+                      >
+                        <Image
+                          src={char.image}
+                          alt={char.label}
+                          fill
+                          sizes="(min-width: 768px) 50vw, 100vw"
+                          className="object-cover"
+                        />
+                      </button>
+                    )}
+                    <p
+                      className="text-sm font-bold tracking-widest uppercase mb-2"
+                      style={{ color: accent }}
+                    >
+                      {char.label}
+                    </p>
+                    <p className="text-sm leading-relaxed" style={{ color: colors.body }}>
+                      {char.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="space-y-10">
+                {data.casting.characters.map((char) => (
+                  <div key={char.label}>
+                    <p
+                      className="text-sm font-bold tracking-widest uppercase mb-3"
+                      style={{ color: accent }}
+                    >
+                      {char.label}
+                    </p>
+                    <p className="text-sm leading-relaxed" style={{ color: colors.body }}>
+                      {char.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
@@ -502,6 +541,19 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           </p>
         </div>
       </section>
+      {/* Character sheet lightbox */}
+      {openImg && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 cursor-zoom-out"
+          style={{ backgroundColor: "rgba(0,0,0,0.9)" }}
+          onClick={() => setOpenImg(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={openImg} alt="" className="max-w-full max-h-full object-contain" />
+        </div>
+      )}
     </main>
   )
 }
