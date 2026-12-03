@@ -49,7 +49,7 @@ const PROJECTS: Project[] = [
     description: "A nurse, a chef and a security guard finish the shift nobody wants. The driver who gets them home is a stranger.",
     caseStudy: "/filmmaker/projects/coca-cola-christmas",
     status: "complete",
-    youtube: "https://youtu.be/esse26LnYcc",
+    youtube: "https://youtu.be/sn2QhLgZfws",
   },
   {
     title: "Coming Soon",

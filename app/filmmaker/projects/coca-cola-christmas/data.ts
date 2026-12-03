@@ -9,7 +9,7 @@ export const data: CaseStudyData = {
     tagline:
       "A nurse, a chef and a security guard finish the shift nobody wants. The driver who gets them home is a stranger. He doesn't stay one.",
     pills: ["51 seconds", "Higgsfield + Seedance + ElevenLabs", "Spec Commercial"],
-    youtubeId: "esse26LnYcc",
+    youtubeId: "sn2QhLgZfws",
     videoTitle: "Coca-Cola | Spec Commercial",
   },
 
@@ -29,12 +29,12 @@ export const data: CaseStudyData = {
       },
       {
         col1: "Act Two",
-        col2: "All three board the last bus of Christmas Eve. The security guard offers a crate of Coca-Cola.",
-        col3: "The collision. The crate pulls three separate worlds together on one shared journey.",
+        col2: "The nurse and the chef ride the last bus home in silence. The security guard waits at the stop with a crate of Coca-Cola.",
+        col3: "The handover. Three separate worlds meet at one bus stop.",
       },
       {
         col1: "Act Three",
-        col2: "The crate takes them to a family's house. Everyone shares one Christmas table, Coca-Cola poured, the driver seated among them.",
+        col2: "The bus stops at the nurse's home. Her family runs out into the snow, and everyone ends up at one Christmas table, the driver included.",
         col3: "The payoff. Strangers become a family around one table.",
       },
     ],
